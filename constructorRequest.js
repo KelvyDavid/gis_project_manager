@@ -115,10 +115,10 @@ function procesarEnvioFormulario(e) {
                     if (id) {
                         try {
                             // Remoción definitiva del archivo usando Drive API v2
-                            Drive.Files.remove(id); 
+                            Drive.Files.remove(id);
                             Logger.log(`Archivo no autorizado eliminado de Drive: ${id}`);
-                        } catch (err) { 
-                            Logger.log(`Error al eliminar archivo no autorizado (${id}): ${err.message}`); 
+                        } catch (err) {
+                            Logger.log(`Error al eliminar archivo no autorizado (${id}): ${err.message}`);
                         }
                     }
                 }
@@ -134,7 +134,7 @@ function procesarEnvioFormulario(e) {
         // ------------------------------------------
         // CASO B: USUARIO AUTORIZADO
         // ------------------------------------------
-        
+
         // B.1. Enviar correo de éxito confirmando la recepción de la solicitud
         const mensajeAuth = `
       <p>Buen día,</p><br>
@@ -170,9 +170,9 @@ function procesarEnvioFormulario(e) {
         // ==========================================
         // 3. ESTRUCTURACIÓN DE DIRECTORIOS EN DRIVE
         // ==========================================
-        
+
         // ID de la Carpeta Contenedora Principal donde se organiza el archivo cronológico
-        const carpetaContenedoraPrincipal = DriveApp.getFolderById("1VpwlyIiGY-rZIy2tK9Mli387d-5bYQDN");
+        const carpetaContenedoraPrincipal = DriveApp.getFolderById("XXXXXXXXXX-XXXXXXXXXXXXXXX-XXXXXX");
         const nombreCarpetaMes = obtenerNombreCarpetaMes(); // Ejemplo: "5. Mayo 2026"
 
         let carpetaMes;
@@ -196,7 +196,7 @@ function procesarEnvioFormulario(e) {
         // ==========================================
         // 4. TRASLADO Y DEPURACIÓN DE ARCHIVOS
         // ==========================================
-        
+
         // Iterar en los valores de respuestas para buscar los enlaces de archivos adjuntos
         for (let columna in respuestas) {
             const valor = respuestas[columna][0];
